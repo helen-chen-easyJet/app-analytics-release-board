@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌿 Release Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #f7f3eb;
+  --white:     #fdfaf4;
+  --border:    #c8b89a;
+  --border2:   #a89070;
+  --text:      #2c2416;
+  --muted:     #7a6848;
+  --dim:       #b0986a;
+  --forest:    #4a7c59;
+  --forest-l:  #eef5f0;
+  --forest-m:  #a8cdb4;
+  --sage:      #7aaa80;
+  --sage-l:    #f0f7f1;
+  --sage-m:    #b8d8bc;
+  --moss:      #5a8050;
+  --moss-l:    #edf4ec;
+  --moss-m:    #a8c8a0;
+  --amber:     #c87820;
+  --amber-l:   #fdf3e0;
+  --amber-m:   #e8c070;
+  --clay:      #b85030;
+  --clay-l:    #fdf0ec;
+  --clay-m:    #e0a898;
+  --sky:       #5890a8;
+  --sky-l:     #edf4f8;
+  --sky-m:     #a0c8d8;
+  --lavender:  #8878b0;
+  --lav-l:     #f2f0f8;
+  --lav-m:     #c0b8d8;
+  --stone:     #908070;
+  --stone-l:   #f5f0e8;
+  --stone-m:   #c8b8a8;
+  --pixel:     'Press Start 2P', monospace;
+  --sans:      'DM Sans', sans-serif;
+  --shadow:    4px 4px 0px #a89070;
+  --shadow-sm: 2px 2px 0px #a89070;
+  --shadow-md: 6px 6px 0px #907858;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(rgba(168,144,112,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168,144,112,.12) 1px, transparent 1px);
+  background-size:16px 16px;
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1.5;
+  min-height:100vh;
+}
+
+/* ── Header ── */
+header{
+  background:var(--white);
+  border-bottom:3px solid var(--border2);
+  box-shadow:0 3px 0 var(--forest-m);
+  padding:0 1.75rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;position:sticky;top:0;z-index:100;
+}
+.logo{display:flex;align-items:center;gap:12px;}
+.logo-icon{font-size:20px;line-height:1;}
+.logo-text{font-family:var(--pixel);font-size:9px;color:var(--text);letter-spacing:.05em;line-height:1.6;}
+.logo-text span{color:var(--forest);}
+.header-right{display:flex;align-items:center;gap:8px;}
+
+/* connected pill */
+.conn-pill{display:none;align-items:center;gap:5px;font-family:var(--pixel);font-size:7px;color:var(--forest);background:var(--forest-l);border:2px solid var(--forest-m);padding:4px 10px;}
+.conn-pill .dot{width:6px;height:6px;background:var(--forest);}
+.conn-pill.visible{display:flex;}
+
+/* ── Buttons ── */
+button{
+  font-family:var(--sans);font-size:12px;font-weight:600;
+  cursor:pointer;border:2px solid var(--border2);
+  background:var(--white);color:var(--text);
+  padding:6px 14px;display:inline-flex;align-items:center;gap:5px;
+  transition:transform .08s,box-shadow .08s;
+  line-height:1.4;box-shadow:var(--shadow-sm);border-radius:0;
+}
+button:hover{background:var(--forest-l);border-color:var(--forest);color:var(--forest);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--forest-m);}
+button:active{transform:translate(2px,2px);box-shadow:none;}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:var(--shadow-sm);}
+.btn-primary{background:var(--forest);border-color:#336644;color:#fff;box-shadow:3px 3px 0 #336644;}
+.btn-primary:hover{background:#3a6648;border-color:#2a5538;color:#fff;box-shadow:4px 4px 0 #2a5538;}
+.btn-sm{padding:3px 10px;font-size:11px;}
+
+/* ── Layout ── */
+.container{max-width:900px;margin:0 auto;padding:1.5rem 1.75rem;}
+
+/* ── Toolbar ── */
+.toolbar{display:flex;align-items:center;gap:8px;margin-bottom:.85rem;flex-wrap:wrap;}
+.search-wrap{flex:1;min-width:180px;position:relative;}
+.search-wrap input{
+  width:100%;background:var(--white);border:2px solid var(--border2);
+  color:var(--text);font-family:var(--sans);font-size:13px;
+  padding:7px 14px 7px 34px;outline:none;
+  box-shadow:var(--shadow-sm);border-radius:0;
+}
+.search-wrap input:focus{border-color:var(--forest);box-shadow:3px 3px 0 var(--forest-m);}
+.search-wrap input::placeholder{color:var(--dim);}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:14px;pointer-events:none;}
+select{
+  background:var(--white);border:2px solid var(--border2);
+  color:var(--text);font-family:var(--sans);font-size:13px;
+  padding:7px 12px;outline:none;cursor:pointer;
+  box-shadow:var(--shadow-sm);border-radius:0;
+}
+select:focus{border-color:var(--forest);}
+
+/* ── Sort bar ── */
+.sort-bar{display:flex;align-items:center;gap:6px;margin-bottom:.85rem;}
+.sort-bar span{font-family:var(--pixel);font-size:7px;color:var(--dim);letter-spacing:.05em;}
+.sort-btn{font-family:var(--sans);font-size:11px;font-weight:600;padding:4px 12px;border:2px solid var(--border);background:var(--white);color:var(--muted);cursor:pointer;transition:transform .08s,box-shadow .08s;box-shadow:2px 2px 0 var(--border);border-radius:0;}
+.sort-btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--forest-m);border-color:var(--forest);color:var(--forest);background:var(--forest-l);}
+.sort-btn.active{background:var(--forest-l);color:var(--forest);border-color:var(--forest);box-shadow:2px 2px 0 var(--forest-m);font-weight:700;}
+
+/* ── Cards ── */
+.board{display:flex;flex-direction:column;gap:12px;}
+
+.card{
+  background:var(--white);border:2px solid var(--border2);
+  box-shadow:var(--shadow);
+  transition:transform .08s,box-shadow .08s;
+  overflow:visible;position:relative;
+}
+.card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-md);}
+
+.card-main{display:grid;grid-template-columns:8px 1fr auto auto;align-items:center;cursor:pointer;}
+
+.card-stripe{align-self:stretch;width:8px;}
+.stripe-planned  {background:repeating-linear-gradient(45deg,var(--stone),var(--stone) 3px,var(--stone-m) 3px,var(--stone-m) 6px);}
+.stripe-inprogress{background:repeating-linear-gradient(45deg,var(--amber),var(--amber) 3px,var(--amber-m) 3px,var(--amber-m) 6px);}
+.stripe-staged   {background:repeating-linear-gradient(45deg,var(--sky),var(--sky) 3px,var(--sky-m) 3px,var(--sky-m) 6px);}
+.stripe-released {background:repeating-linear-gradient(45deg,var(--forest),var(--forest) 3px,var(--forest-m) 3px,var(--forest-m) 6px);}
+.stripe-blocked  {background:repeating-linear-gradient(45deg,var(--clay),var(--clay) 3px,var(--clay-m) 3px,var(--clay-m) 6px);}
+
+.card-body{padding:.85rem 1rem;}
+.card-top{display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap;}
+.card-id{font-family:var(--pixel);font-size:7px;color:var(--dim);background:var(--bg);border:2px solid var(--border);padding:2px 6px;}
+.card-title{font-size:14px;font-weight:600;color:var(--text);}
+.card-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.card-meta-item{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:3px;}
+
+.card-right{padding:.85rem .5rem .85rem 0;display:flex;align-items:center;gap:6px;}
+.card-toggle{padding:.85rem .85rem .85rem 0;color:var(--dim);font-family:var(--pixel);font-size:8px;user-select:none;}
+
+/* ── Status pills ── */
+.pill{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--pixel);font-size:7px;
+  padding:4px 8px;white-space:nowrap;border:2px solid transparent;
+}
+.pill::before{content:'■';font-size:7px;flex-shrink:0;}
+.p-planned  {background:var(--stone-l);  color:var(--stone);   border-color:var(--stone-m);}
+.p-inprogress{background:var(--amber-l); color:var(--amber);   border-color:var(--amber-m);}
+.p-staged   {background:var(--sky-l);    color:var(--sky);     border-color:var(--sky-m);}
+.p-released {background:var(--forest-l); color:var(--forest);  border-color:var(--forest-m);}
+.p-blocked  {background:var(--clay-l);   color:var(--clay);    border-color:var(--clay-m);}
+.p-platform {background:var(--lav-l);    color:var(--lavender);border-color:var(--lav-m);font-family:var(--sans);font-size:11px;font-weight:600;}
+.p-platform::before{display:none;}
+
+/* ── Expanded detail ── */
+.card-detail{
+  display:none;border-top:2px solid var(--border);
+  padding:1rem 1rem 1rem 1.25rem;flex-direction:column;gap:1rem;
+  background:var(--bg);
+  background-image:
+    linear-gradient(rgba(168,144,112,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(168,144,112,.12) 1px,transparent 1px);
+  background-size:8px 8px;
+}
+.card-detail.open{display:flex;}
+
+.detail-label{font-family:var(--pixel);font-size:7px;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;}
+
+/* status/platform selector */
+.status-row{display:flex;gap:6px;flex-wrap:wrap;}
+.status-opt{
+  font-family:var(--sans);font-size:12px;font-weight:600;
+  padding:4px 12px;cursor:pointer;
+  border:2px solid var(--border2);background:var(--white);color:var(--muted);
+  transition:transform .08s,box-shadow .08s;
+  box-shadow:2px 2px 0 var(--border);border-radius:0;
+}
+.status-opt:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--forest-m);border-color:var(--forest);color:var(--forest);background:var(--forest-l);}
+.status-opt:active{transform:translate(1px,1px);box-shadow:none;}
+.status-opt.sel-planned  {background:var(--stone-l);  color:var(--stone);   border-color:var(--stone-m);   box-shadow:2px 2px 0 var(--stone-m);}
+.status-opt.sel-inprogress{background:var(--amber-l); color:var(--amber);   border-color:var(--amber-m);   box-shadow:2px 2px 0 var(--amber-m);}
+.status-opt.sel-staged   {background:var(--sky-l);    color:var(--sky);     border-color:var(--sky-m);     box-shadow:2px 2px 0 var(--sky-m);}
+.status-opt.sel-released {background:var(--forest-l); color:var(--forest);  border-color:var(--forest-m);  box-shadow:2px 2px 0 var(--forest-m);}
+.status-opt.sel-blocked  {background:var(--clay-l);   color:var(--clay);    border-color:var(--clay-m);    box-shadow:2px 2px 0 var(--clay-m);}
+
+.plat-opt{
+  font-family:var(--sans);font-size:12px;font-weight:600;
+  padding:4px 12px;cursor:pointer;
+  border:2px solid var(--border);background:var(--white);color:var(--muted);
+  transition:transform .08s,box-shadow .08s;
+  box-shadow:2px 2px 0 var(--border);border-radius:0;
+}
+.plat-opt:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--lav-m);border-color:var(--lavender);color:var(--lavender);background:var(--lav-l);}
+.plat-opt:active{transform:translate(1px,1px);box-shadow:none;}
+.plat-opt.sel-plat{background:var(--lav-l);color:var(--lavender);border-color:var(--lav-m);box-shadow:2px 2px 0 var(--lav-m);}
+
+/* title edit */
+.title-edit-input{
+  font-size:14px;font-weight:600;color:var(--text);
+  border:2px solid var(--forest);padding:2px 8px;outline:none;
+  font-family:var(--sans);background:var(--white);
+  box-shadow:3px 3px 0 var(--forest-m);border-radius:0;
+}
+
+/* ── Note thread ── */
+.note-thread{display:flex;flex-direction:column;gap:8px;}
+.note-entry{background:var(--white);border:2px solid var(--border);padding:.6rem .85rem;box-shadow:2px 2px 0 var(--border);}
+.note-meta{font-family:var(--pixel);font-size:7px;color:var(--dim);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;}
+.note-text{font-size:13px;color:var(--text);line-height:1.55;white-space:pre-wrap;}
+.note-del{font-family:var(--pixel);font-size:7px;color:var(--dim);cursor:pointer;padding:2px 6px;border:2px solid transparent;background:none;box-shadow:none;border-radius:0;}
+.note-del:hover{color:var(--clay);border-color:var(--clay-m);background:var(--clay-l);transform:none;box-shadow:none;}
+
+.note-add{display:flex;flex-direction:column;gap:7px;}
+.note-add textarea{
+  width:100%;background:var(--white);border:2px solid var(--border2);
+  color:var(--text);font-family:var(--sans);font-size:13px;
+  padding:8px 12px;outline:none;resize:vertical;min-height:60px;line-height:1.55;
+  border-radius:0;box-shadow:2px 2px 0 var(--border);
+}
+.note-add textarea:focus{border-color:var(--forest);box-shadow:3px 3px 0 var(--forest-m);}
+.note-add-row{display:flex;gap:7px;align-items:center;}
+.note-add-row input{
+  flex:1;background:var(--white);border:2px solid var(--border2);
+  color:var(--text);font-family:var(--sans);font-size:12px;
+  padding:5px 12px;outline:none;border-radius:0;box-shadow:2px 2px 0 var(--border);
+}
+.note-add-row input:focus{border-color:var(--forest);box-shadow:3px 3px 0 var(--forest-m);}
+
+/* ── Modal ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(44,36,22,.4);z-index:300;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--white);border:3px solid var(--border2);
+  box-shadow:var(--shadow-md);animation:fadeUp .15s ease;
+  overflow:hidden;width:460px;max-height:92vh;overflow-y:auto;border-radius:0;
+}
+@keyframes fadeUp{from{transform:translateY(8px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal-header{
+  padding:1rem 1.25rem;border-bottom:2px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;background:var(--forest-l);z-index:1;
+}
+.modal-header h3{font-family:var(--pixel);font-size:9px;color:var(--text);display:flex;align-items:center;gap:7px;line-height:1.8;}
+.modal-body{padding:1.25rem;display:flex;flex-direction:column;gap:.85rem;}
+.modal-footer{padding:.9rem 1.25rem;border-top:2px solid var(--border);display:flex;align-items:center;gap:8px;background:var(--stone-l);}
+.modal-footer .spacer{flex:1;}
+.close-btn{background:none;border:2px solid transparent;color:var(--muted);font-size:16px;padding:4px 8px;cursor:pointer;line-height:1;box-shadow:none;border-radius:0;}
+.close-btn:hover{background:var(--clay-l);color:var(--clay);border-color:var(--clay-m);transform:none;box-shadow:none;}
+
+/* form fields */
+.field{display:flex;flex-direction:column;gap:5px;}
+.field label{font-family:var(--pixel);font-size:7px;color:var(--muted);letter-spacing:.05em;line-height:2;}
+.field input,.field select,.field textarea{
+  background:var(--bg);border:2px solid var(--border2);
+  color:var(--text);font-family:var(--sans);font-size:13px;
+  padding:8px 12px;outline:none;width:100%;
+  box-shadow:2px 2px 0 var(--border);border-radius:0;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--forest);box-shadow:3px 3px 0 var(--forest-m);background:var(--white);}
+.field textarea{resize:vertical;min-height:64px;line-height:1.55;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;}
+
+/* platform checkboxes in form */
+.cb-group{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;}
+.cb-label{
+  display:flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;
+  background:var(--white);border:2px solid var(--border2);
+  padding:4px 10px;transition:transform .08s,box-shadow .08s;
+  user-select:none;box-shadow:2px 2px 0 var(--border);border-radius:0;
+}
+.cb-label:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--lav-m);border-color:var(--lavender);color:var(--lavender);background:var(--lav-l);}
+.cb-label input{display:none;}
+.cb-label.checked{background:var(--lav-l);color:var(--lavender);border-color:var(--lav-m);box-shadow:2px 2px 0 var(--lav-m);}
+
+/* ── Flag ── */
+.flag-btn{background:none;border:none;font-size:15px;cursor:pointer;padding:2px 6px;box-shadow:none;line-height:1;opacity:.25;transition:opacity .15s,transform .1s;border-radius:0;}
+.flag-btn:hover{opacity:.7;transform:scale(1.2);background:none;}
+.flag-btn.flagged{opacity:1;}
+
+/* ── States ── */
+.state-msg{text-align:center;padding:4rem 2rem;color:var(--dim);font-family:var(--pixel);font-size:8px;line-height:2.5;}
+.spinner{display:inline-block;width:12px;height:12px;border:3px solid var(--border2);border-top-color:var(--forest);animation:spin .7s steps(8) infinite;vertical-align:middle;margin-right:6px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.hidden{display:none!important;}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-icon">🌿</span>
+    <span class="logo-text">release<span>board</span> ✦</span>
+  </div>
+  <div class="header-right">
+    <div class="conn-pill" id="connPill"><span class="dot"></span>Connected</div>
+    <button id="connectBtn" class="btn-primary">⇄ Connect Sheet</button>
+    <button id="newItemBtn" class="btn-primary hidden">＋ New release</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="searchInput" placeholder="Search releases…">
+    </div>
+    <select id="fStatus">
+      <option value="">All statuses</option>
+      <option>Planned</option>
+      <option>In Progress</option>
+      <option>Staged</option>
+      <option>Released</option>
+      <option>Blocked</option>
+    </select>
+    <select id="fPlatform">
+      <option value="">All platforms</option>
+      <option>iOS</option>
+      <option>Android</option>
+      <option>Web</option>
+      <option>iOS + Android</option>
+      <option>All platforms</option>
+    </select>
+  </div>
+
+  <div class="sort-bar">
+    <span>Sort</span>
+    <button class="sort-btn active" data-sort="date-asc">Earliest first</button>
+    <button class="sort-btn" data-sort="date-desc">Latest first</button>
+    <button class="sort-btn" data-sort="flagged">🚩 Flagged first</button>
+  </div>
+
+  <div class="board" id="board">
+    <div class="state-msg">connect your sheet to load releases ✦</div>
+  </div>
+</div>
+
+<!-- New release modal -->
+<div class="modal-overlay" id="formOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🌿 new release</h3>
+      <button class="close-btn" id="closeForm">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Title</label>
+        <input type="text" id="f-title" placeholder="What's being released?">
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Target date</label>
+          <input type="date" id="f-date">
+        </div>
+        <div class="field">
+          <label>Version</label>
+          <input type="text" id="f-version" placeholder="v4.17.0">
+        </div>
+      </div>
+      <div class="field">
+        <label>Platform(s)</label>
+        <div class="cb-group">
+          <label class="cb-label"><input type="checkbox" value="iOS">iOS</label>
+          <label class="cb-label"><input type="checkbox" value="Android">Android</label>
+          <label class="cb-label"><input type="checkbox" value="Web">Web</label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div class="spacer"></div>
+      <button id="cancelForm">Cancel</button>
+      <button class="btn-primary" id="submitForm">Add release</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── HARDCODED — not shown in UI ─────────────────────────────
+const SCRIPT_URL = 'YOUR_APPS_SCRIPT_DEPLOY_URL_HERE';
+// ────────────────────────────────────────────────────────────
+
+let allItems   = [];
+let expandedId = null;
+let sortMode   = 'date-asc';
+
+const SK = s => ({
+  'Planned':'planned',
+  'In Progress':'inprogress',
+  'Staged':'staged',
+  'Released':'released',
+  'Blocked':'blocked'
+}[s]||'planned');
+
+function fmtDate(d) {
+  if (!d) return '';
+  const dt = new Date(d);
+  if (isNaN(dt)) return d;
+  return dt.toLocaleDateString('en-GB', { day:'2-digit', month:'2-digit', year:'numeric' });
+}
+
+function parseNotes(raw) {
+  if (!raw) return [];
+  return raw.split('\n---\n').map(s=>s.trim()).filter(Boolean).map(s=>{
+    const nl = s.indexOf('\n');
+    return nl === -1 ? { meta:'', text:s } : { meta:s.slice(0,nl), text:s.slice(nl+1) };
+  });
+}
+function serializeNotes(notes) {
+  return notes.map(n=>`${n.meta}\n${n.text}`).join('\n---\n');
+}
+
+// ── Connect & fetch ────────────────────────────────────────
+async function connect() {
+  const btn = document.getElementById('connectBtn');
+  btn.disabled = true; btn.textContent = 'Connecting…';
+  await fetchItems();
+}
+
+async function fetchItems() {
+  const btn = document.getElementById('connectBtn');
+  document.getElementById('board').innerHTML = `<div class="state-msg"><span class="spinner"></span>loading…</div>`;
+  try {
+    const res  = await fetch(`${SCRIPT_URL}?action=getItems`);
+    const data = await res.json();
+    allItems = data.items || [];
+    document.getElementById('connPill').classList.add('visible');
+    document.getElementById('newItemBtn').classList.remove('hidden');
+    btn.textContent = '↻ Refresh'; btn.disabled = false;
+    btn.onclick = fetchItems;
+    render();
+  } catch(e) {
+    document.getElementById('board').innerHTML = `<div class="state-msg" style="color:var(--clay)">couldn't reach the sheet — check your apps script url.</div>`;
+    btn.textContent = '⇄ Connect Sheet'; btn.disabled = false;
+  }
+}
+
+async function patchField(id, field, value) {
+  await fetch(SCRIPT_URL, { method:'POST', body: JSON.stringify({ action:'updateField', id, field, value }) });
+  const item = allItems.find(x => x['ID'] === id);
+  if (item) item[field] = value;
+}
+
+// ── Render ─────────────────────────────────────────────────
+function filtered() {
+  const q  = document.getElementById('searchInput').value.toLowerCase();
+  const st = document.getElementById('fStatus').value;
+  const pl = document.getElementById('fPlatform').value;
+  let items = allItems.filter(item => {
+    const txt = [item['ID'], item['Title'], item['Version']].join(' ').toLowerCase();
+    return (!q || txt.includes(q))
+      && (!st || item['Status'] === st)
+      && (!pl || (item['Platform']||'').includes(pl));
+  });
+  if (sortMode === 'date-asc')  items.sort((a,b) => (a['Target Date']||'').localeCompare(b['Target Date']||''));
+  if (sortMode === 'date-desc') items.sort((a,b) => (b['Target Date']||'').localeCompare(a['Target Date']||''));
+  if (sortMode === 'flagged')   items.sort((a,b) => (b['Flagged']==='true'?1:0) - (a['Flagged']==='true'?1:0));
+  return items;
+}
+
+function isOverdue(item) {
+  if (!item['Target Date'] || item['Status'] === 'Released') return false;
+  return new Date(item['Target Date']) < new Date();
+}
+
+function render() {
+  const board = document.getElementById('board');
+  const items = filtered();
+  if (!items.length) { board.innerHTML = `<div class="state-msg">no releases found ✦</div>`; return; }
+
+  board.innerHTML = items.map(item => {
+    const sk     = SK(item['Status']);
+    const isOpen = expandedId === item['ID'];
+    const notes  = parseNotes(item['Notes']);
+    const overdue = isOverdue(item);
+    const platforms = (item['Platform']||'').split(',').map(p=>p.trim()).filter(Boolean)
+      .map(p=>`<span class="pill p-platform">${p}</span>`).join('');
+
+    return `
+    <div class="card" data-id="${item['ID']}">
+      <div class="card-main" data-toggle="${item['ID']}">
+        <div class="card-stripe stripe-${sk}"></div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-id">${item['ID']}</span>
+            <span id="title-wrap-${item['ID']}">
+              <span class="card-title" id="title-display-${item['ID']}">${item['Title']||'—'}</span>
+              <button class="btn-sm" data-title-open="${item['ID']}" style="font-size:10px;padding:1px 8px;margin-left:4px">✎ edit</button>
+            </span>
+          </div>
+          <div class="card-meta">
+            ${platforms}
+            ${item['Version'] ? `<span class="card-meta-item" style="font-family:var(--pixel);font-size:9px;color:var(--forest)">${item['Version']}</span>` : ''}
+            ${item['Target Date'] ? `<span class="card-meta-item" style="font-size:11px;color:${overdue?'var(--clay)':'var(--dim)'}${overdue?';font-weight:700':''}">
+              ${overdue?'⚠ ':''}${fmtDate(item['Target Date'])}
+            </span>` : ''}
+            <span class="card-meta-item" style="font-size:11px;color:var(--dim)">${notes.length} note${notes.length!==1?'s':''}</span>
+          </div>
+        </div>
+        <div class="card-right">
+          <button class="flag-btn${item['Flagged']==='true'?' flagged':''}" data-flag="${item['ID']}" title="Flag">🚩</button>
+          <span class="pill p-${sk}">${item['Status']||'Planned'}</span>
+        </div>
+        <div class="card-toggle">${isOpen?'▲':'▼'}</div>
+      </div>
+
+      <div class="card-detail ${isOpen?'open':''}">
+
+        <div>
+          <div class="detail-label">Status</div>
+          <div class="status-row">
+            ${['Planned','In Progress','Staged','Released','Blocked'].map(s=>`
+              <button class="status-opt${item['Status']===s?' sel-'+SK(s):''}" data-id="${item['ID']}" data-status="${s}">${s}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div>
+          <div class="detail-label">Platform</div>
+          <div class="status-row">
+            ${['iOS','Android','Web','iOS + Android','All platforms'].map(p=>`
+              <button class="plat-opt${item['Platform']===p?' sel-plat':''}" data-id="${item['ID']}" data-plat="${p}">${p}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div>
+          <div class="detail-label">Notes (${notes.length})</div>
+          <div class="note-thread" id="notes-thread-${item['ID']}">
+            ${notes.length ? notes.map((n,i)=>`
+              <div class="note-entry">
+                <div class="note-meta">
+                  <span>${n.meta}</span>
+                  <button class="note-del" data-note-delete="${item['ID']}" data-note-index="${i}">✕ delete</button>
+                </div>
+                <div class="note-text">${n.text}</div>
+              </div>`).join('')
+            : `<p style="font-size:13px;color:var(--dim);padding:.25rem 0">No notes yet.</p>`}
+          </div>
+          <div class="note-add" style="margin-top:8px">
+            <textarea id="note-input-${item['ID']}" placeholder="Changes, decisions, blockers…"></textarea>
+            <div class="note-add-row">
+              <input type="text" id="note-author-${item['ID']}" placeholder="Your name">
+              <button class="btn-primary btn-sm" data-note-add="${item['ID']}">＋ Add note</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>`;
+  }).join('');
+
+  // toggle
+  board.querySelectorAll('[data-toggle]').forEach(el => {
+    el.addEventListener('click', e => {
+      if (e.target.closest('.status-opt,.plat-opt,[data-note-add],[data-note-delete],[data-title-open],[data-flag],.note-add,input,textarea')) return;
+      const id = el.dataset.toggle;
+      expandedId = expandedId === id ? null : id;
+      render();
+    });
+  });
+
+  // status
+  board.querySelectorAll('.status-opt').forEach(btn => {
+    btn.addEventListener('click', async e => {
+      e.stopPropagation();
+      await patchField(btn.dataset.id, 'Status', btn.dataset.status);
+      render();
+    });
+  });
+
+  // platform
+  board.querySelectorAll('.plat-opt').forEach(btn => {
+    btn.addEventListener('click', async e => {
+      e.stopPropagation();
+      await patchField(btn.dataset.id, 'Platform', btn.dataset.plat);
+      render();
+    });
+  });
+
+  // flag
+  board.querySelectorAll('[data-flag]').forEach(btn => {
+    btn.addEventListener('click', async e => {
+      e.stopPropagation();
+      const id   = btn.dataset.flag;
+      const item = allItems.find(x=>x['ID']===id);
+      if (!item) return;
+      const next = item['Flagged'] === 'true' ? 'false' : 'true';
+      btn.classList.toggle('flagged', next==='true');
+      await patchField(id, 'Flagged', next);
+      if (sortMode==='flagged') render();
+    });
+  });
+
+  // title open
+  board.querySelectorAll('[data-title-open]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const id  = btn.dataset.titleOpen;
+      const cur = document.getElementById(`title-display-${id}`).textContent;
+      const wrap = document.getElementById(`title-wrap-${id}`);
+      wrap.innerHTML = `
+        <input class="title-edit-input" id="title-input-${id}" value="${cur.replace(/"/g,'&quot;')}">
+        <button class="btn-primary btn-sm" data-title-save="${id}" style="margin-left:5px">Save</button>
+        <button class="btn-sm" data-title-cancel="${id}" style="margin-left:4px">Cancel</button>`;
+      const inp = document.getElementById(`title-input-${id}`);
+      inp.focus(); inp.select();
+      wrap.querySelector(`[data-title-save]`).addEventListener('click', async e2 => {
+        e2.stopPropagation();
+        const val = inp.value.trim();
+        if (!val) return;
+        await patchField(id, 'Title', val);
+        render();
+      });
+      wrap.querySelector(`[data-title-cancel]`).addEventListener('click', e2 => {
+        e2.stopPropagation(); render();
+      });
+      inp.addEventListener('keydown', async e2 => {
+        if (e2.key==='Enter') { e2.preventDefault(); wrap.querySelector(`[data-title-save]`).click(); }
+        if (e2.key==='Escape') { e2.stopPropagation(); render(); }
+      });
+    });
+  });
+
+  // note delete
+  board.querySelectorAll('[data-note-delete]').forEach(btn => {
+    btn.addEventListener('click', async e => {
+      e.stopPropagation();
+      const id    = btn.dataset.noteDelete;
+      const index = parseInt(btn.dataset.noteIndex);
+      const item  = allItems.find(x=>x['ID']===id);
+      if (!item) return;
+      const notes = parseNotes(item['Notes']);
+      notes.splice(index, 1);
+      btn.textContent = '…'; btn.disabled = true;
+      await patchField(id, 'Notes', serializeNotes(notes));
+      render();
+    });
+  });
+
+  // note add
+  board.querySelectorAll('[data-note-add]').forEach(btn => {
+    btn.addEventListener('click', async e => {
+      e.stopPropagation();
+      const id     = btn.dataset.noteAdd;
+      const text   = document.getElementById(`note-input-${id}`).value.trim();
+      const author = document.getElementById(`note-author-${id}`).value.trim() || 'Anonymous';
+      if (!text) return;
+      const now  = new Date();
+      const meta = `${now.toLocaleDateString('en-GB')} ${now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} · ${author}`;
+      const item = allItems.find(x=>x['ID']===id);
+      const raw  = item ? (item['Notes']||'') : '';
+      const updated = raw ? `${raw}\n---\n${meta}\n${text}` : `${meta}\n${text}`;
+      btn.textContent = 'Saving…'; btn.disabled = true;
+      await patchField(id, 'Notes', updated);
+      render();
+    });
+  });
+}
+
+// ── Form ───────────────────────────────────────────────────
+document.querySelectorAll('.cb-label').forEach(label => {
+  label.addEventListener('click', () => {
+    const cb = label.querySelector('input');
+    cb.checked = !cb.checked;
+    label.classList.toggle('checked', cb.checked);
+  });
+});
+
+document.getElementById('f-date').value = new Date().toISOString().slice(0,10);
+
+async function handleSubmit() {
+  const platforms = [...document.querySelectorAll('.cb-label.checked')].map(l=>l.querySelector('input').value).join(', ');
+  const item = {
+    title:      document.getElementById('f-title').value.trim(),
+    targetDate: document.getElementById('f-date').value,
+    version:    document.getElementById('f-version').value.trim(),
+    platform:   platforms,
+  };
+  if (!item.title) return;
+  const btn = document.getElementById('submitForm');
+  btn.textContent = 'Saving…'; btn.disabled = true;
+  await fetch(SCRIPT_URL, { method:'POST', body: JSON.stringify({ action:'addItem', item }) });
+  await fetchItems();
+  btn.textContent = 'Add release'; btn.disabled = false;
+  closeForm();
+}
+
+function openForm() {
+  document.getElementById('f-title').value = '';
+  document.getElementById('f-version').value = '';
+  document.getElementById('f-date').value = new Date().toISOString().slice(0,10);
+  document.querySelectorAll('.cb-label').forEach(l => { l.querySelector('input').checked = false; l.classList.remove('checked'); });
+  document.getElementById('formOverlay').classList.add('open');
+}
+function closeForm() { document.getElementById('formOverlay').classList.remove('open'); }
+
+// ── Events ─────────────────────────────────────────────────
+document.getElementById('connectBtn').addEventListener('click', connect);
+document.getElementById('newItemBtn').addEventListener('click', openForm);
+document.getElementById('closeForm').addEventListener('click', closeForm);
+document.getElementById('cancelForm').addEventListener('click', closeForm);
+document.getElementById('submitForm').addEventListener('click', handleSubmit);
+['searchInput','fStatus','fPlatform'].forEach(id =>
+  document.getElementById(id).addEventListener('input', render)
+);
+document.querySelectorAll('[data-sort]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    sortMode = btn.dataset.sort;
+    document.querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('active', b===btn));
+    render();
+  });
+});
+</script>
+</body>
+</html>

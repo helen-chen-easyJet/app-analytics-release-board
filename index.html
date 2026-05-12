@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✿ My Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #fdf6f0;
+  --white:    #fffcf8;
+  --border:   #d4b8a0;
+  --border2:  #b89880;
+  --text:     #2c1a10;
+  --muted:    #8a6050;
+  --dim:      #c0a080;
+  --pixel:    'Press Start 2P', monospace;
+  --sans:     'DM Sans', sans-serif;
+  /* bug board — rose/lavender */
+  --bug-a:    #e8608a;
+  --bug-b:    #9b70e8;
+  --bug-bg:   #fdf0f8;
+  --bug-bd:   #e8b4d8;
+  --bug-bd2:  #d490c0;
+  --bug-sh:   #c870b0;
+  /* release board — forest/beige */
+  --rel-a:    #4a7c59;
+  --rel-b:    #7aaa80;
+  --rel-bg:   #f0f7f0;
+  --rel-bd:   #b0c8a8;
+  --rel-bd2:  #88a878;
+  --rel-sh:   #608858;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(rgba(180,140,100,.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180,140,100,.1) 1px, transparent 1px);
+  background-size:16px 16px;
+  color:var(--text);
+  font-family:var(--sans);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ── Header ── */
+header{
+  background:var(--white);
+  border-bottom:3px solid var(--border2);
+  box-shadow:0 3px 0 var(--dim);
+  padding:0 2rem;
+  display:flex;align-items:center;
+  height:54px;
+}
+.logo{
+  font-family:var(--pixel);
+  font-size:9px;
+  color:var(--text);
+  letter-spacing:.05em;
+  line-height:1.6;
+  display:flex;align-items:center;gap:10px;
+}
+.logo-icon{font-size:18px;}
+
+/* ── Main ── */
+main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:3rem 2rem;
+  gap:2.5rem;
+}
+
+.greeting{
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1rem;
+}
+
+.greeting-title{
+  font-family:var(--pixel);
+  font-size:13px;
+  color:var(--text);
+  letter-spacing:.05em;
+  line-height:2;
+}
+
+.greeting-sub{
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.date-chip{
+  font-family:var(--pixel);
+  font-size:7px;
+  color:var(--dim);
+  background:var(--white);
+  border:2px solid var(--border);
+  padding:5px 12px;
+  box-shadow:2px 2px 0 var(--border);
+  letter-spacing:.08em;
+}
+
+/* ── Board cards ── */
+.boards{
+  display:flex;
+  gap:1.5rem;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.board-card{
+  width:280px;
+  background:var(--white);
+  border:3px solid var(--border2);
+  box-shadow:5px 5px 0 var(--border2);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  text-decoration:none;
+  color:var(--text);
+  transition:transform .08s, box-shadow .08s;
+  position:relative;
+}
+.board-card:hover{
+  transform:translate(-3px,-3px);
+  box-shadow:8px 8px 0 var(--border2);
+}
+.board-card:active{
+  transform:translate(2px,2px);
+  box-shadow:2px 2px 0 var(--border2);
+}
+
+/* dithered top banner per board */
+.card-banner{
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  position:relative;
+  overflow:hidden;
+}
+
+.card-banner::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,.15) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,.15) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,.15) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.15) 75%);
+  background-size:8px 8px;
+  background-position:0 0, 0 4px, 4px -4px, -4px 0;
+}
+
+.banner-bug{background:linear-gradient(135deg, var(--bug-a), var(--bug-b));border-bottom:3px solid var(--bug-bd2);}
+.banner-rel{background:linear-gradient(135deg, var(--rel-a), var(--rel-b));border-bottom:3px solid var(--rel-bd2);}
+
+.card-body{
+  padding:1.1rem 1.1rem 1.25rem;
+  display:flex;
+  flex-direction:column;
+  gap:.6rem;
+  flex:1;
+}
+
+.card-name{
+  font-family:var(--pixel);
+  font-size:8px;
+  color:var(--text);
+  letter-spacing:.05em;
+  line-height:1.8;
+}
+
+.card-desc{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.card-tags{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  margin-top:2px;
+}
+
+.tag{
+  font-family:var(--pixel);
+  font-size:6px;
+  padding:3px 7px;
+  border:2px solid;
+  letter-spacing:.04em;
+}
+
+.tag-bug{color:var(--bug-a);border-color:var(--bug-bd2);background:var(--bug-bg);}
+.tag-rel{color:var(--rel-a);border-color:var(--rel-bd2);background:var(--rel-bg);}
+
+.card-footer{
+  padding:.75rem 1.1rem;
+  border-top:2px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.card-cta{
+  font-family:var(--pixel);
+  font-size:7px;
+  color:var(--muted);
+  letter-spacing:.05em;
+}
+
+.card-arrow{
+  font-size:14px;
+  transition:transform .1s;
+}
+
+.board-card:hover .card-arrow{
+  transform:translateX(4px);
+}
+
+/* ── Pixel divider ── */
+.divider{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  max-width:640px;
+}
+.divider-line{
+  flex:1;
+  height:2px;
+  background:repeating-linear-gradient(
+    90deg,
+    var(--border) 0,
+    var(--border) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+.divider-icon{
+  font-family:var(--pixel);
+  font-size:8px;
+  color:var(--dim);
+  letter-spacing:.1em;
+}
+
+/* ── Footer ── */
+footer{
+  text-align:center;
+  padding:1.5rem;
+  font-family:var(--pixel);
+  font-size:7px;
+  color:var(--dim);
+  letter-spacing:.06em;
+  line-height:2.5;
+  border-top:2px solid var(--border);
+  background:var(--white);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-icon">✦</span>
+    my workspace
+  </div>
+</header>
+
+<main>
+
+  <div class="greeting">
+    <div class="date-chip" id="dateChip">loading...</div>
+    <div class="greeting-title" id="greetingTitle">good morning ✿</div>
+    <div class="greeting-sub">where would you like to go today?</div>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-icon">✦ boards ✦</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="boards">
+
+    <!-- Bug Board -->
+    <a class="board-card" href="bug-board/index.html">
+      <div class="card-banner banner-bug">🌸</div>
+      <div class="card-body">
+        <div class="card-name">bug board</div>
+        <div class="card-desc">Track bugs, debug progress, and note what's been tried — per environment, per platform.</div>
+        <div class="card-tags">
+          <span class="tag tag-bug">open</span>
+          <span class="tag tag-bug">in progress</span>
+          <span class="tag tag-bug">resolved</span>
+          <span class="tag tag-bug">blocked</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-cta">open board →</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Release Board -->
+    <a class="board-card" href="release-board/index.html">
+      <div class="card-banner banner-rel">🌿</div>
+      <div class="card-body">
+        <div class="card-name">release board</div>
+        <div class="card-desc">Plan and track app releases — versions, platforms, target dates, and deployment notes.</div>
+        <div class="card-tags">
+          <span class="tag tag-rel">planned</span>
+          <span class="tag tag-rel">staged</span>
+          <span class="tag tag-rel">released</span>
+          <span class="tag tag-rel">blocked</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-cta">open board →</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+</main>
+
+<footer>
+  made with ♡ · your personal workspace · ✦
+</footer>
+
+<script>
+const greetings = {
+  morning:   ['good morning ✿', 'rise & shine ✦', 'morning ☀'],
+  afternoon: ['good afternoon ✿', 'hey there ✦', 'afternoon ☕'],
+  evening:   ['good evening ✿', 'winding down ✦', 'evening 🌙'],
+  night:     ['working late? ✦', 'night owl mode ✿', 'good night 🌸'],
+};
+
+function getGreeting() {
+  const h = new Date().getHours();
+  let set;
+  if      (h >= 5  && h < 12) set = greetings.morning;
+  else if (h >= 12 && h < 17) set = greetings.afternoon;
+  else if (h >= 17 && h < 21) set = greetings.evening;
+  else                         set = greetings.night;
+  return set[Math.floor(Math.random() * set.length)];
+}
+
+function getDateStr() {
+  return new Date().toLocaleDateString('en-GB', {
+    weekday:'short', day:'2-digit', month:'short', year:'numeric'
+  }).toUpperCase();
+}
+
+document.getElementById('greetingTitle').textContent = getGreeting();
+document.getElementById('dateChip').textContent = getDateStr();
+</script>
+</body>
+</html>
